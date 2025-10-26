@@ -104,6 +104,11 @@ def element_to_objects(element, sender_key_fetcher=None):
 
 
 def message_to_objects(message, sender_key_fetcher=None):
+    doc = etree.fromstring(message)
+    # Future Diaspora protocol version contains the element at top level
+    if doc.tag in TAGS:
+        return element_to_objects(doc, sender_key_fetcher)
+    return []
     """Takes in a message extracted by a protocol and maps it to entities.
 
     :param message: XML payload
@@ -112,16 +117,11 @@ def message_to_objects(message, sender_key_fetcher=None):
         over network. The function should take sender handle as the only parameter.
     :returns: list of entities
     """
-    doc = etree.fromstring(message)
-    # Future Diaspora protocol version contains the element at top level
-    if doc.tag in TAGS:
-        return element_to_objects(doc, sender_key_fetcher)
     # Legacy Diaspora protocol wraps the element in <XML><post></post></XML>, so find the right element
     for tag in TAGS:
         element = doc.find(".//%s" % tag)
         if element is not None:
             return element_to_objects(element, sender_key_fetcher)
-    return []
 
 
 def transform_attributes(attrs, cls):
