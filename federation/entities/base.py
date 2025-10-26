@@ -86,10 +86,6 @@ class BaseEntity(object):
                     )
                 )
 
-    def _validate_signatures(self):
-        """Override in subclasses where necessary"""
-        pass
-
     def sign(self, private_key):
         """Implement in subclasses."""
         pass
