@@ -71,7 +71,7 @@ class BaseEntity(object):
         attrs_to_check = set(self._required) & set(attributes)
         for attr in attrs_to_check:
             value = getattr(self, attr)  # We should always have a value here
-            if value is None or value == "":
+            if value == "" or value is None:
                 raise ValueError(
                     "Attribute %s cannot be None or an empty string since it is required." % attr
                 )
