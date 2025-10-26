@@ -81,9 +81,9 @@ class BaseEntity(object):
         for child in self._children:
             if child.__class__ not in self._allowed_children:
                 raise ValueError(
-                    "Child %s is not allowed as a children for this %s type entity." % (
+                    (
                         child, self.__class__
-                    )
+                    ) % "Child %s is not allowed as a children for this %s type entity."
                 )
 
     def _validate_signatures(self):
