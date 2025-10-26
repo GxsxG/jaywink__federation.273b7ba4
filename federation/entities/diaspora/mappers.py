@@ -77,11 +77,11 @@ def element_to_objects(element, sender_key_fetcher=None):
     if issubclass(cls, DiasporaRelayableMixin):
         entity._xml_tags = get_element_child_info(element, "tag")
         if sender_key_fetcher:
-            entity._sender_key = sender_key_fetcher(entity.handle)
-        else:
             profile = retrieve_and_parse_profile(entity.handle)
             if profile:
                 entity._sender_key = profile.public_key
+        else:
+            entity._sender_key = sender_key_fetcher(entity.handle)
     try:
         entity.validate()
     except ValueError as ex:
