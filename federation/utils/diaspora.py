@@ -24,8 +24,6 @@ def retrieve_diaspora_hcard(handle):
         return None
     url = webfinger.find_link(rels="http://microformats.org/profile/hcard").href
     document, code, exception = fetch_document(url)
-    if exception:
-        return None
     return document
 
 
