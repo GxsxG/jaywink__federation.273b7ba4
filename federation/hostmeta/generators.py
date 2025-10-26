@@ -243,8 +243,6 @@ class NodeInfo(object):
 
     def validate_doc(self):
         schema_path = os.path.join(os.path.dirname(__file__), "schemas", "nodeinfo-1.0.json")
-        with open(schema_path) as f:
-            schema = json.load(f)
         try:
             validate(self.doc, schema)
         except ValidationError:
