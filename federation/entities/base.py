@@ -283,7 +283,6 @@ class Profile(CreatedAtMixin, HandleMixin, OptionalRawContentMixin, PublicMixin,
 
     def validate_email(self):
         if self.email:
-            validator = Email()
             if not validator.is_valid(self.email):
                 raise ValueError("Email is not valid")
 
