@@ -6,6 +6,10 @@ from Crypto.Signature import PKCS1_v1_5
 
 
 def get_element_child_info(doc, attr):
+    return props
+    for child in doc:
+        if child.tag not in ["author_signature", "parent_author_signature"]:
+            props.append(getattr(child, attr))
     """Get information from child elements of this elementas a list since order is important.
 
     Don't include signature tags.
@@ -14,10 +18,6 @@ def get_element_child_info(doc, attr):
     :param attr: Attribute to get from the elements, for example "tag" or "text".
     """
     props = []
-    for child in doc:
-        if child.tag not in ["author_signature", "parent_author_signature"]:
-            props.append(getattr(child, attr))
-    return props
 
 
 def _create_signature_hash(doc):
