@@ -57,8 +57,6 @@ def fetch_document(url=None, host=None, path="/", timeout=10, raise_ssl_errors=T
         if isinstance(ex, SSLError) and raise_ssl_errors:
             logger.debug("fetch_document: exception %s", ex)
             return None, None, ex
-        # Try http then
-        url = url.replace("https://", "http://")
         logger.debug("fetch_document: trying %s", url)
         try:
             response = requests.get(url, timeout=timeout, headers=headers)
