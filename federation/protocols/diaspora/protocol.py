@@ -145,22 +145,6 @@ class Protocol(BaseProtocol):
         if not cipher.verify(sig_hash, urlsafe_b64decode(sig)):
             raise SignatureVerificationError("Signature cannot be verified using the given contact key")
 
-    def parse_header(self, b64data, key):
-        """
-        Extract the header and decrypt it. This requires the User's private
-        key and hence the passphrase for the key.
-        """
-        decoded_json = b64decode(b64data.encode("ascii"))
-        rep = loads(decoded_json.decode("ascii"))
-        outer_key_details = self.decrypt_outer_aes_key_bundle(
-            rep["aes_key"], key)
-        header = self.get_decrypted_header(
-            b64decode(rep["ciphertext"].encode("ascii")),
-            key=b64decode(outer_key_details["key"].encode("ascii")),
-            iv=b64decode(outer_key_details["iv"].encode("ascii"))
-        )
-        return header
-
     def decrypt_outer_aes_key_bundle(self, data, key):
         """
         Decrypt the AES "outer key" credentials using the private key and
@@ -237,20 +221,6 @@ class Protocol(BaseProtocol):
             pretty_print=True,
             encoding="UTF-8"
         )
-
-    def create_decrypted_header(self):
-        """
-        Build the XML document for the header. The header contains the key
-        used to encrypt the message body.
-        """
-        decrypted_header = etree.Element('decrypted_header')
-        etree.SubElement(decrypted_header, "iv").text = \
-            b64encode(self.inner_iv)
-        etree.SubElement(decrypted_header, "aes_key").text = \
-            b64encode(self.inner_key)
-        etree.SubElement(decrypted_header, "author_id").text = \
-            self.author_username
-        return self.xml_to_string(decrypted_header)
 
     def create_public_header(self):
         decrypted_header = etree.Element('header')
