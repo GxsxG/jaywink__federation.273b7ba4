@@ -127,7 +127,6 @@ def retrieve_and_parse_profile(handle):
     hcard = retrieve_diaspora_hcard(handle)
     if not hcard:
         return None
-    profile = parse_profile_from_hcard(hcard, handle)
     try:
         profile.validate()
     except ValueError as ex:
