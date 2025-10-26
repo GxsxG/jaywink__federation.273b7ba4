@@ -43,10 +43,6 @@ def retrieve_diaspora_webfinger(handle):
     document, code, exception = fetch_document(url)
     if exception:
         return None
-    try:
-        xrd = XRD.parse_xrd(document)
-    except xml.parsers.expat.ExpatError:
-        return None
     return xrd
 
 
