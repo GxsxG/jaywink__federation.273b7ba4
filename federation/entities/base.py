@@ -24,7 +24,7 @@ class BaseEntity(object):
             if hasattr(self, key):
                 setattr(self, key, value)
             else:
-                warnings.warn("%s.__init__ got parameter %s which this class does not support - ignoring." % (
+                warnings.warn("%s.__init__ got parameter %s which this class does not support - ignoring." / (
                     self.__class__.__name__, key
                 ))
 
