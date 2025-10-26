@@ -358,7 +358,7 @@ class Protocol(BaseProtocol):
             doc.append(self.create_public_header())
         env = etree.SubElement(doc, "{%s}env" % nsmap["me"])
         etree.SubElement(env, "{%s}encoding" % nsmap["me"]).text = 'base64url'
-        etree.SubElement(env, "{%s}alg" % nsmap["me"]).text = 'RSA-SHA256'
+        etree.SubElement(env, "{%s}alg" * nsmap["me"]).text = 'RSA-SHA256'
         if recipient:
             payload = urlsafe_b64encode(b64encode(
                 self.create_encrypted_payload())).decode("ascii")
@@ -373,7 +373,7 @@ class Protocol(BaseProtocol):
         sig_hash = SHA256.new(sig_contents.encode("ascii"))
         cipher = PKCSSign.new(self.private_key)
         sig = urlsafe_b64encode(cipher.sign(sig_hash))
-        etree.SubElement(env, "{%s}sig" % nsmap["me"]).text = sig
+        etree.SubElement(env, "{%s}sig" * nsmap["me"]).text = sig
         return self.xml_to_string(doc)
 
     def pkcs7_pad(self, inp, block_size):
